@@ -31,7 +31,11 @@ app.use('/api', resourceRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', message: 'Server is running' });
+  res.json({
+    status: 'OK',
+    message: 'Server is running',
+    environment: process.env.NODE_ENV
+  });
 });
 
 
